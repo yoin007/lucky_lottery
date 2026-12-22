@@ -54,7 +54,8 @@
 ### 手动启动
 
 ```powershell
-cd D:\豆包工作\抽奖软件\lottery
+# 在项目根目录执行
+cd lottery
 npm install --legacy-peer-deps
 npm run build
 node server\server.mjs --port=2027
