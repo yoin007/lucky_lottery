@@ -1,0 +1,37 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+*.tsbuildinfo
+.vite/
+.cache/
+coverage/
+.eslintcache
+
+# 运行数据与敏感信息（抽奖状态、密码、会话、备份、日志、领取照片等）
+lottery/data/
+lottery/logs/
+logs/
+*.log
+*.pid
+*.seed
+.env
+.env.*
+!.env.example
+
+# 浏览器配置与缓存
+chrome-profile/
+.playwright/
+
+# Python / 临时文件
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
