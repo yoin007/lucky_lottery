@@ -6,12 +6,12 @@ set "CHROME_PROFILE=%~dp0chrome-profile"
 if exist "%~dp0端口配置.txt" (
   for /f "usebackq tokens=1" %%p in ("%~dp0端口配置.txt") do set "PORT=%%p"
 )
-if not exist "node_modules\vite\bin\vite.js" (
-  echo 首次运行，正在安装依赖，请稍候...
-  call npm install --legacy-peer-deps
-)
 if not exist "dist\index.html" (
-  echo 首次运行，正在构建，请稍候...
+  if not exist "node_modules\vite\bin\vite.js" (
+    echo 首次运行，正在安装依赖，请稍候...
+    call npm install --legacy-peer-deps
+  )
+  echo 正在构建前端，请稍候...
   call npm run build
 )
 if not exist "server\server.mjs" (

@@ -29,6 +29,9 @@ __pycache__/
 *.tmp
 *.bak
 
+# 发布打包产物
+release/
+
 # 编辑器与系统文件
 .vscode/
 .idea/
