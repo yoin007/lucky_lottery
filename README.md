@@ -9,6 +9,18 @@
 
 ---
 
+## 界面预览
+
+| 抽奖页 | 后台-全局配置 |
+|---|---|
+| ![抽奖页](docs/images/home.png) | ![后台-全局配置](docs/images/config.png) |
+
+| 后台-奖项配置 | 后台-中奖名单 |
+|---|---|
+| ![后台-奖项配置](docs/images/prize.png) | ![后台-中奖名单](docs/images/winners.png) |
+
+---
+
 ## 快速开始
 
 ### 环境要求
@@ -207,6 +219,7 @@ lottery/data/
 ├─ .gitignore                    # Git 忽略规则
 ├─ README.md                     # 项目说明（全部说明已整合到这里）
 ├─ LICENSE                       # MIT 开源协议
+├─ docs/images/                  # README 界面预览截图（抽奖页、全局配置、奖项配置、中奖名单）
 ├─ 启动抽奖.bat                  # 启动本地服务并打开抽奖页
 ├─ 停止抽奖.bat                  # 停止服务
 ├─ 打开抽奖大屏.bat              # 打开纯净抽奖大屏
