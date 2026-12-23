@@ -36,7 +36,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ secrets.DOCKER_USERNAME }}/log-lottery
+          images: ${{ secrets.DOCKER_USERNAME }}/lucky-lottery
 
       - name: Build and push Docker image
         id: push
@@ -51,6 +51,6 @@ jobs:
       - name: Generate artifact attestation
         uses: actions/attest-build-provenance@v1
         with:
-          subject-name: index.docker.io/${{ secrets.DOCKER_USERNAME }}/log-lottery
+          subject-name: index.docker.io/${{ secrets.DOCKER_USERNAME }}/lucky-lottery
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true

@@ -20,19 +20,19 @@ RUN pnpm build
 FROM nginx:1.26
 
 # 复制自定义 nginx 配置
-COPY --from=0 /usr/src/app/dist /usr/share/nginx/html/log-lottery
+COPY --from=0 /usr/src/app/dist /usr/share/nginx/html/lucky-lottery
 
 # 创建自定义 nginx 配置
 RUN echo "server {\
     listen 80;\
     server_name localhost;\
     location / {\
-        return 301 /log-lottery/;\
+        return 301 /lucky-lottery/;\
     }\
-    location /log-lottery {\
-        alias /usr/share/nginx/html/log-lottery;\
+    location /lucky-lottery {\
+        alias /usr/share/nginx/html/lucky-lottery;\
         index index.html index.htm;\
-        try_files \$uri \$uri/ /log-lottery/index.html;\
+        try_files \$uri \$uri/ /lucky-lottery/index.html;\
     }\
 }" > /etc/nginx/conf.d/default.conf
 

@@ -7,11 +7,11 @@ body:
       value: |
         感谢反馈问题，请填写下方的表单完成本次问题的反馈
   - type: input
-    id: log-lottery-version
+    id: lucky-lottery-version
     attributes:
-      label: log-lottery版本
+      label: lucky-lottery版本
       description: |
-        你所使用的 log-lottery  的准确版本。
+        你所使用的 lucky-lottery  的准确版本。
       placeholder: eg. v0.5.0
     validations:
       required: true

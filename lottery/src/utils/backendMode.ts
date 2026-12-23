@@ -25,7 +25,7 @@ async function fetchHealth(timeoutMs = 1800): Promise<ServerHealth | null> {
             return null
         }
         const data = await res.json()
-        if (data && data.ok && data.name === 'log-lottery-server') {
+        if (data && data.ok && data.name === 'lucky-lottery-server') {
             return data as ServerHealth
         }
         return null

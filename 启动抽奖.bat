@@ -19,7 +19,7 @@ if not exist "server\server.mjs" (
   pause
   exit /b 1
 )
-powershell -NoProfile -Command "try { $r = Invoke-WebRequest -Uri 'http://127.0.0.1:%PORT%/api/health' -UseBasicParsing -TimeoutSec 1; if ($r.StatusCode -eq 200 -and $r.Content -match 'log-lottery-server') { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
+powershell -NoProfile -Command "try { $r = Invoke-WebRequest -Uri 'http://127.0.0.1:%PORT%/api/health' -UseBasicParsing -TimeoutSec 1; if ($r.StatusCode -eq 200 -and $r.Content -match 'lucky-lottery-server') { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
 if not errorlevel 1 goto open_browser
 echo 正在启动本地抽奖服务 http://127.0.0.1:%PORT% ...
 start "抽奖服务（不要关闭）" cmd /k "node server\server.mjs --port=%PORT%"

@@ -1,18 +1,18 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "log-lottery",
+  "productName": "lucky-lottery",
   "version": "0.6.0-5",
   "identifier": "to2026.xyz",
   "build": {
     "frontendDist": "../dist",
-    "devUrl": "http://localhost:6719/log-lottery",
+    "devUrl": "http://localhost:6719/lucky-lottery",
     "beforeDevCommand": "pnpm dev",
     "beforeBuildCommand": "pnpm build"
   },
   "app": {
     "windows": [
       {
-        "title": "log-lottery",
+        "title": "lucky-lottery",
         "width": 800,
         "height": 600,
         "resizable": true,

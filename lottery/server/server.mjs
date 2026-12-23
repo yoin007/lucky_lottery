@@ -1661,7 +1661,7 @@ async function handleApi(req, res, url) {
     if (pathname === '/api/health' && method === 'GET') {
         return sendJson(res, 200, {
             ok: true,
-            name: 'log-lottery-server',
+            name: 'lucky-lottery-server',
             serverTime: nowIso(),
             dataDir: DATA_DIR,
             hasAdminPassword: hasPassword('admin'),
