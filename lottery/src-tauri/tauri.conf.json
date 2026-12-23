@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "lucky-lottery",
-  "version": "0.6.0-5",
+  "version": "0.6.0-6",
   "identifier": "to2026.xyz",
   "build": {
     "frontendDist": "../dist",
