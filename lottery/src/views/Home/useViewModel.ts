@@ -16,6 +16,7 @@ import { selectCard } from '@/utils'
 import { rgba } from '@/utils/color'
 import { appendLotteryLog } from '@/utils/lotteryLog'
 import { revokeActionAuthHeader, verifyAdminPasswordForAction } from '@/utils/auth'
+import { getBackendMode } from '@/utils/backendMode'
 import { playEffectMusic, stopEffectMusic } from '@/utils/musicPlayer'
 import { clearMobileCommandHandler, flushSnapshotNow, getSyncClientId, setMobileCommandHandler } from '@/utils/persistence'
 import { reportMobileStatus } from '@/utils/mobileControl'
@@ -555,6 +556,80 @@ export function useViewModel() {
         voidRefillTargets.value = []
         resetStageState()
         await enterLottery()
+    }
+
+    /**
+     * 抽奖页左侧奖项列表：点击奖项卡片直接切换当前抽奖项目。
+     * 只切换 currentPrize，不修改任何奖项的已抽轮次/已抽名额/剩余名额；切换结果保存到服务端并同步各端。
+     */
+    async function selectPrizeFromList(prizeId: string | number) {
+        const targetId = String(prizeId ?? '')
+        if (!targetId) {
+            return
+        }
+        // 点击当前奖项本身：直接忽略，避免误重置舞台
+        if (!isVoidRefillMode.value && String(currentPrize.value?.id ?? '') === targetId) {
+            return
+        }
+        if (currentStatus.value === LotteryStatus.running) {
+            toast.open({
+                message: '抽奖进行中，请先完成本轮抽取后再切换奖项',
+                type: 'warning',
+                position: 'top-right',
+                duration: 6000,
+            })
+            return
+        }
+        if (currentStatus.value === LotteryStatus.end) {
+            toast.open({
+                message: '本轮抽取结果待确认，请先点击“继续”完成本轮后再切换奖项',
+                type: 'warning',
+                position: 'top-right',
+                duration: 6000,
+            })
+            return
+        }
+        if (!canOperate.value) {
+            toast.open({
+                message: '正在处理中，请稍候再切换奖项',
+                type: 'warning',
+                position: 'top-right',
+                duration: 4000,
+            })
+            return
+        }
+        const target = findPrizeById(targetId)
+        if (!target || target.isShow === false) {
+            return
+        }
+        const tempStore = prizeConfig.prizeConfig.temporaryPrize
+        if (tempStore && tempStore.isShow && String(tempStore.id) === String(target.id)) {
+            target.isTemporary = true
+        }
+        // 先把当前奖项的最新进度回写到奖项列表或临时奖项，确保切走再切回时轮次与名额进度完整保留
+        if (!isVoidRefillMode.value && currentPrize.value) {
+            if (tempStore && tempStore.isShow && String(tempStore.id) === String(currentPrize.value.id)) {
+                currentPrize.value.isTemporary = true
+            }
+            prizeConfig.syncPrizeProgress(currentPrize.value)
+        }
+        voidGapSelection.value = []
+        voidRefillTargets.value = []
+        voidRefillReturnPrizeId.value = ''
+        prizeConfig.setCurrentPrize(target)
+        resetStageState()
+        // 立刻落盘到本地服务，服务端会递增版本并通过 SSE 通知其他展示端
+        const savePromise = flushSnapshotNow()
+        await enterLottery()
+        const saveRes = await savePromise
+        if (!saveRes.ok && getBackendMode() === 'server') {
+            toast.open({
+                message: `已切换至「${target.name}」，但同步到服务端失败：${saveRes.message || '请检查本地服务'}`,
+                type: 'warning',
+                position: 'top-right',
+                duration: 6000,
+            })
+        }
     }
 
     /** 将本轮人员正式记为中奖并写入日志（不再自动切换当前奖项，避免结果展示期间当前奖项被切走） */
@@ -1601,5 +1676,6 @@ export function useViewModel() {
         clearVoidGaps,
         switchToVoidRefill,
         switchToPrize,
+        selectPrizeFromList,
     }
 }

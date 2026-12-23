@@ -40,7 +40,10 @@ export function usePrizeList(temporaryPrizeRef: any) {
         }
         temporaryPrize.value.isShow = true
         temporaryPrize.value.id = new Date().getTime().toString()
-        prizeConfig.setCurrentPrize(temporaryPrize.value)
+        temporaryPrize.value.isTemporary = true
+        temporaryPrize.value.isUsed = false
+        temporaryPrize.value.isUsedCount = 0
+        prizeConfig.setTemporaryPrize(temporaryPrize.value)
     }
     function selectPrize(item: IPrizeConfig) {
         selectedPrize.value = item

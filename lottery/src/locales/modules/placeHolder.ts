@@ -1,6 +1,7 @@
 export const placeHolderEn = {
     enterTitle: 'Enter Title',
     name: 'Name',
+    prizeName: 'Please enter prize name',
     winnerCount: 'Lucky Person Count',
     selectFont: 'Select Font',
     timedStop: 'will stop at a scheduled time after starting',
@@ -11,6 +12,7 @@ export const placeHolderEn = {
 export const placeHolderZhCn = {
     enterTitle: '输入标题',
     name: '名称',
+    prizeName: '请输入奖项名称',
     winnerCount: '中奖人数',
     selectFont: '选择字体',
     timedStop: '开始后定时抽取',

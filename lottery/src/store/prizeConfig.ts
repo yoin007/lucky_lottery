@@ -94,6 +94,7 @@ export const usePrizeConfig = defineStore('prize', {
                 return
             }
             const isTemporary = !!prize.isTemporary || String(prize.id ?? '') === ''
+                || (!!this.prizeConfig.temporaryPrize?.id && String(this.prizeConfig.temporaryPrize.id) === String(prize.id ?? ''))
             if (isTemporary) {
                 const temp = this.prizeConfig.temporaryPrize
                 if (temp && temp.isShow) {
@@ -125,6 +126,7 @@ export const usePrizeConfig = defineStore('prize', {
             }
             const prizeListLength = this.prizeConfig.prizeList.length
             const isTemporary = !!prizeConfigItem.isTemporary || String(prizeConfigItem.id ?? '') === ''
+                || (!!this.prizeConfig.temporaryPrize?.id && String(this.prizeConfig.temporaryPrize.id) === String(prizeConfigItem.id ?? ''))
             if (prizeConfigItem.isUsed && prizeListLength && !isTemporary) {
                 // 默认顺序：严格按后台奖项列表从上到下的顺序，选择第一个未抽完的奖项
                 for (let i = 0; i < prizeListLength; i++) {
@@ -157,6 +159,7 @@ export const usePrizeConfig = defineStore('prize', {
                 return
             }
             const isTemporary = !!prizeConfigItem.isTemporary || String(prizeConfigItem.id ?? '') === ''
+                || (!!this.prizeConfig.temporaryPrize?.id && String(this.prizeConfig.temporaryPrize.id) === String(prizeConfigItem.id ?? ''))
             if (isTemporary) {
                 const temp = this.prizeConfig.temporaryPrize
                 if (temp && String(temp.id ?? '') === String(prizeConfigItem.id ?? '')) {
@@ -212,6 +215,7 @@ export const usePrizeConfig = defineStore('prize', {
             }
 
             this.prizeConfig.temporaryPrize = prizeItem
+            prizeItem.isTemporary = true
             this.setCurrentPrize(prizeItem)
         },
         // 重置临时奖项

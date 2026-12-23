@@ -115,6 +115,18 @@
     transform: translateY(-3px);
 }
 
+.official-prize-item {
+    cursor: pointer;
+}
+
+.official-prize-item:hover .card {
+    filter: brightness(1.12);
+}
+
+.temporary-prize-item .card {
+    border: 1px dashed rgba(255, 213, 79, 0.65);
+}
+
 .current-prize {
     position: relative;
     display: block;

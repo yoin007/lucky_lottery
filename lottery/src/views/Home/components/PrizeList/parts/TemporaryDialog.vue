@@ -37,10 +37,10 @@ defineExpose({
       <div class="flex flex-col gap-3">
         <label class="flex w-full max-w-xs">
           <div class="label">
-            <span class="label-text">{{ t('table.name') }}:</span>
+            <span class="label-text">{{ t('table.prizeName') }}:</span>
           </div>
           <input
-            v-model="temporaryPrize.name" type="text" :placeholder="t('placeHolder.name')"
+            v-model="temporaryPrize.name" type="text" :placeholder="t('placeHolder.prizeName')"
             class="max-w-xs input-sm input input-bordered"
           >
         </label>

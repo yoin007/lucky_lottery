@@ -3,15 +3,20 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { onBeforeUnmount, onUnmounted, ref, watch } from 'vue'
 
-export function useGsap(scrollContainerRef: any, liRefs: any, isScroll: Ref<boolean>, prizeShow: any, temporaryPrizeShow: boolean) {
+export function useGsap(scrollContainerRef: any, liRefs: any, isScroll: Ref<boolean>, prizeShow: any) {
     gsap.registerPlugin(ScrollTrigger)
 
     const ctx = ref()
     const showUpButton = ref(false)
     const showDownButton = ref(true)
     function initGsapAnimation() {
+        disposeGsapAnimation()
+        removeScrollContainer()
         ctx.value = gsap.context(() => {
             liRefs.value.forEach((box: any) => {
+                if (!box) {
+                    return
+                }
                 gsap.fromTo(box, { rotationX: -90, rotateZ: -20, opacity: 0 }, {
                     rotationX: 0,
                     rotateZ: 0,
@@ -33,8 +38,12 @@ export function useGsap(scrollContainerRef: any, liRefs: any, isScroll: Ref<bool
             return
         }
         ctx.value.revert() // <- Easy Cleanup!
+        ctx.value = null
     }
     function scrollHandler() {
+        if (!scrollContainerRef.value) {
+            return
+        }
         const scrollHeight = scrollContainerRef.value.scrollHeight
         const scrollTop = scrollContainerRef.value.scrollTop
         const containerHeight = scrollContainerRef.value.clientHeight
@@ -55,7 +64,7 @@ export function useGsap(scrollContainerRef: any, liRefs: any, isScroll: Ref<bool
         }
     }
     function listenScrollContainer() {
-        scrollContainerRef.value.addEventListener('scroll', scrollHandler)
+        scrollContainerRef.value?.addEventListener('scroll', scrollHandler)
     }
     function removeScrollContainer() {
         if (scrollContainerRef.value) {
@@ -64,24 +73,28 @@ export function useGsap(scrollContainerRef: any, liRefs: any, isScroll: Ref<bool
     }
 
     function handleScroll(h: number) {
-        scrollContainerRef.value.scrollTop += h
+        if (scrollContainerRef.value) {
+            scrollContainerRef.value.scrollTop += h
+        }
     }
-    watch([isScroll, prizeShow, temporaryPrizeShow], ([val1, val2, val3]) => {
-        if (val1 && val2 && !val3) {
+    watch([isScroll, prizeShow], ([scrollable, open]) => {
+        if (scrollable && open) {
             setTimeout(() => {
+                if (!isScroll.value || !prizeShow.value || !scrollContainerRef.value) {
+                    return
+                }
                 initGsapAnimation()
-                listenScrollContainer()
             }, 0)
+        }
+        else {
+            removeScrollContainer()
+            disposeGsapAnimation()
         }
     })
     onBeforeUnmount(() => {
-        if (!isScroll.value)
-            return
         removeScrollContainer()
     })
     onUnmounted(() => {
-        if (!isScroll.value)
-            return
         disposeGsapAnimation()
     })
 

@@ -39,6 +39,7 @@ const {
     clearVoidGaps,
     switchToVoidRefill,
     switchToPrize,
+    selectPrizeFromList,
 } = viewModel
 const globalConfig = useStore().globalConfig
 const system = useStore().system
@@ -206,7 +207,7 @@ const logoPositionClass = computed(() => {
     />
   </div>
   <!-- 普通模式：左侧奖项列表（原项目样式，默认折叠） + 左下角当前奖项信息 -->
-  <PrizeList v-if="!pureMode" class="absolute left-0 top-32" />
+  <PrizeList v-if="!pureMode" class="absolute left-0 top-32" @select-prize="selectPrizeFromList" />
   <div v-if="!pureMode && currentPrize && currentPrize.id" class="fixed left-8 bottom-8 z-50 prize-info-card">
     <div class="text-sm text-amber-200/80">
       当前奖项
